@@ -1,0 +1,11 @@
+#board .tv-feature { position:absolute; inset:0; overflow:hidden; background:#0b0805; color:#fff4db; font-family:Arial,sans-serif; }
+.tv-feature-photo { position:absolute; right:0; width:74%; height:100%; object-fit:cover; }
+.tv-feature::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#090704 3%,#090704fa 27%,#0907049c 47%,transparent 73%); }
+.tv-feature-copy { position:absolute; z-index:1; top:5%; left:5%; width:48%; }
+.tv-feature-copy img { width:235px; height:140px; object-fit:contain; object-position:left center; margin-bottom:55px; }
+.tv-feature-copy .tv-feature-kicker { color:#ffd47c; font-size:42px; letter-spacing:.12em; font-weight:800; text-transform:uppercase; }
+.tv-feature-copy h2 { font-size:140px; line-height:.9; letter-spacing:-.045em; text-transform:uppercase; margin:28px 0; }
+.tv-feature-copy p { font-size:40px; margin:14px 0; white-space:pre-line; }
+.tv-feature-copy strong { display:block; font-size:88px; color:#ffd47c; margin-top:22px; }
+.tv-feature-copy small { font-size:28px; }
+.tv-feature-upcoming .tv-feature-copy h2 { font-size:100px; overflow-wrap:break-word; }

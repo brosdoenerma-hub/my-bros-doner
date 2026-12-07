@@ -36,7 +36,7 @@ window.BROS_TV_NOTICES={
     {
       "id": "falafel",
       "type": "upcoming",
-      "enabled": true,
+      "enabled": false,
       "kicker": "Freut euch – demnächst bei BRO’S",
       "title": "Falafel",
       "message": "Bald neu in unserem Sortiment.",
@@ -45,7 +45,7 @@ window.BROS_TV_NOTICES={
     {
       "id": "suesskartoffeln",
       "type": "upcoming",
-      "enabled": true,
+      "enabled": false,
       "kicker": "Freut euch – demnächst bei BRO’S",
       "title": "Süßkartoffeln",
       "message": "Eine neue Beilage – demnächst im Sortiment.",
@@ -72,6 +72,15 @@ window.BROS_TV_NOTICES={
       "kicker": "Aktuelle Mitteilung",
       "title": "Neue Mitteilung",
       "message": ""
+    },
+    {
+      "id": "tortilla-launch",
+      "type": "announcement",
+      "enabled": true,
+      "kicker": "Neu bei Bro’s",
+      "title": "Tortilla Döner",
+      "message": "Mexiko trifft Türkei!\nMit unserer geheimen Rezeptur.",
+      "image": "assets/products/bros-catalog-9457c49b-1fd8-4df3-8b4e-682764771fdb.png"
     }
   ],
   "playlists": [
@@ -81,13 +90,13 @@ window.BROS_TV_NOTICES={
       "entries": [
         {
           "type": "board",
-          "board": 1,
-          "seconds": 16
+          "board": 3,
+          "seconds": 5
         },
         {
-          "type": "board",
-          "board": 3,
-          "seconds": 12
+          "type": "notice",
+          "slideId": "tortilla-launch",
+          "seconds": 10
         }
       ]
     },
@@ -99,6 +108,16 @@ window.BROS_TV_NOTICES={
           "type": "board",
           "board": 4,
           "seconds": 24
+        },
+        {
+          "type": "notice",
+          "slideId": "lahmacun",
+          "seconds": 4
+        },
+        {
+          "type": "notice",
+          "slideId": "upcoming-3",
+          "seconds": 4
         }
       ]
     }

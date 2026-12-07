@@ -67,7 +67,7 @@ const panels=[
 ()=>`${head('02','Unsere <em>Klassiker.</em>')}<div class="grid four">${classic('chicken','Hähnchen Döner',row('Döner',item('chicken').price)+row('Dürüm',item('dueruem-chicken').price))}${classic('steak','Kalb Steak Döner',row('Döner',item('steak').price)+row('Dürüm',item('dueruem-steak').price))}${classic('bowl-steak','Döner Bowl',row('Hähnchen',item('bowl-chicken').price)+row('Kalb Steak',item('bowl-steak').price)+'<p class="category-intro">Mit Pommes und<br>frischen Zutaten.</p>')}${classic('box-chicken','Döner Box',row('Hähnchen',item('box-chicken').price)+row('Kalb Steak',item('box-steak').price)+'<p class="category-intro">Nur Pommes & Fleisch.<br>Ohne Salat.</p>')}</div>${soupStrip()}<div class="note classics-sauce-note"><b>Soßen zu Döner & Dürüm:</b> Erste Soße gratis · jede weitere +0,50 €.</div>${foot()}`,
 ()=>`${head('03','Mehr drin. <em>Unsere Menüs.</em>')}<div class="grid three">${menuCard('menu-1','Kalb Steak')}${menuCard('menu-2','Hähnchen')}<article class="card compact">${photo('nugget-menu')}<div class="inside"><p class="eyebrow">Knusprig & komplett</p><h2>Nugget Menü</h2><p>Mit Pommes + Getränk</p>${item('nugget-menu').sizes.map(s=>row(s[0],s[1])).join('')}<p class="smallprint">1 Dip gratis · jeder weitere +0,50 €</p></div></article></div><div class="menu-bottom"><div class="note" style="margin:0;width:100%"><b>Alle Menüs mit Pommes & Getränk.</b> Getränk zur Wahl: Cola · Fanta · Sprite · Uludağ · Ayran · Wasser<br><b>Döner-Menüs:</b> 1. Soße gratis, weitere +0,50 €.</div></div>${foot()}`,
 ()=>dealsAndNotices(),
-()=>`${head('05','Drinks. Snacks. <em>Deine Extras.</em>')}<div class="grid three"><article class="card list"><h2>Gut gekühlt & heiß</h2>${tvSorted(products.filter(p=>p.category==='drink'&&tvAvailable(p)),'drinks').map(p=>row(p.name,p.price+(p.deposit||0),p.deposit?`${money(p.price)} + 0,25 € Pfand`:p.id==='kaffee'?'Milch & Zucker kostenlos':'')+(window.BROS_PRESENTATION?.productNotes(p,true)||'')).join('')}</article><article class="card list"><h2>Für den kleinen Hunger</h2>${photo('nuggets','snack-photo')}${tvSnackRows()}<div class="note"><b>Pommes:</b> 1 Dip gratis, weitere +0,50 €.<br><b>Nuggets:</b> Dips je +0,50 €.<br>Ketchup · Mayo · Senf<br>Haussoßen als Extra je +1,00 €.</div></article><article class="card list"><h2>Mach’s zu deinem</h2>${tvSorted(products.filter(p=>p.category==='extra'&&tvAvailable(p)),'extras').map(p=>row(p.name,p.price)+(window.BROS_PRESENTATION?.productNotes(p,true)||'')).join('')}<p class="smallprint">Haussoßen: Knoblauch · Kräuter<br>Cocktail · Scharf</p></article></div>${foot()}`,
+()=>`${head('05','Drinks. Snacks. <em>Deine Extras.</em>')}<div class="grid three"><article class="card list"><h2>Gut gekühlt & heiß</h2>${tvSorted(products.filter(p=>p.category==='drink'&&tvAvailable(p)),'drinks').map(p=>row(p.name,p.price+(p.deposit||0),p.deposit?`${money(p.price)} + 0,25 € Pfand`:p.id==='kaffee'?'Milch & Zucker kostenlos':'')+(window.BROS_PRESENTATION?.productNotes(p,true)||'')).join('')}</article><article class="card list"><h2>Für den kleinen Hunger</h2>${photo('nuggets','snack-photo')}${tvSnackRows()}${tvAvailable(item('suesskartoffeln'))?row('Süßkartoffeln · Portion',item('suesskartoffeln').price):''}<div class="note"><b>Pommes:</b> 1 Dip gratis, weitere +0,50 €.<br><b>Nuggets:</b> Dips je +0,50 €.<br>Ketchup · Mayo · Senf<br>Haussoßen als Extra je +1,00 €.</div></article><article class="card list"><h2>Mach’s zu deinem</h2>${tvSorted(products.filter(p=>p.category==='extra'&&tvAvailable(p)),'extras').map(p=>row(p.name,p.price)+(window.BROS_PRESENTATION?.productNotes(p,true)||'')).join('')}<p class="smallprint">Haussoßen: Knoblauch · Kräuter<br>Cocktail · Scharf</p></article></div>${foot()}`,
 ()=>dealsAndNotices()
 ];
 // Angaben aus allergene.html, vom Betreiber bestätigt. Keine ungeprüften Codes für Cocktailsoße ergänzen.
@@ -99,8 +99,22 @@ function applyTvProductPlan(index,cards){
  }
 }
 
+const fullscreenNotice = () => {
+ const slide = visibleNoticeSlides()[currentNoticeSlide % Math.max(1, visibleNoticeSlides().length)];
+ if (!slide || !['tortilla-launch','lahmacun','upcoming-3'].includes(slide.id)) return '';
+ const tortilla = slide.id === 'tortilla-launch';
+ const product = item('tortilla-doener');
+ if (tortilla && (!product || product.active === false)) return '';
+ const image = tortilla ? tvImageSource(product) : slide.image;
+ return `<article class="tv-feature ${tortilla?'':'tv-feature-upcoming'}">
+   <img class="tv-feature-photo" src="${safeTvText(image)}" alt="">
+   <div class="tv-feature-copy"><img src="assets/logo-premium-clean.png" alt="my Bro’s Döner">
+   <p class="tv-feature-kicker">${tortilla?'Neu bei Bro’s':'Demnächst bei Bro’s'}</p>
+   <h2>${safeTvText(slide.title)}</h2><p>${safeTvText(slide.message)}</p>
+   ${tortilla?`<strong>${money(product.price)}</strong><small>Extra Avocado-Dip +2 €</small>`:''}</div></article>`;
+};
 function showBoard(index){if(currentBoard===-1&&tvParams.has('notice'))currentNoticeSlide=Math.max(0,visibleNoticeSlides().findIndex(s=>s.id===tvParams.get('notice')||s.type===tvParams.get('notice')));if(index===0&&currentBoard!==-1&&currentBoard!==0&&tvParams.get('loop')!=='order')currentOrderSlide=(currentOrderSlide+1)%orderSlides.length;currentBoard=index;document.querySelector('#board').classList.toggle('tv-order',index===0);document.querySelector('#board').classList.toggle('tv-classics-large',index===1);document.querySelector('#board').classList.toggle('tv-sunday',false);document.querySelector('#board').classList.toggle('tv-deals-board',index===3||index===5);document.querySelector('#board').classList.toggle('tv-full-notice-board',index===6);const sauceNotice=saucePricing.enabled&&saucePricing.additionalPrice>0?`Erste Soße gratis · jede weitere +${money(saucePricing.additionalPrice)}`:'Soßenauswahl kostenlos';
- document.querySelector('#board').innerHTML=panels[index]()
+ document.querySelector('#board').innerHTML=(index===6 && fullscreenNotice()) || panels[index]()
  .replace('Soßen zu Döner & Dürüm:','Soßen zu Döner, Dürüm, Bowl & Box:')
  .replace('Erste Soße gratis · jede weitere +0,50 €.',sauceNotice+'.')
  .replace('1. Soße gratis, weitere +0,50 €.',sauceNotice+'.')
