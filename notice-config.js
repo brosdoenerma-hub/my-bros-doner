@@ -29,14 +29,14 @@ function getTodayClosingTime() {
 const shopNotice = {
   "enabled": true,
   "eyebrow": "Aktuelle Mitteilung",
-  "title": "Ab sofort Treue Bonuskarte erhältlich, freu dich auf deinen 11. Gratis Döner !",
+  "title": "Ab sofort Treue Bonuskarte für Kunden mit Anmeldung erhältlich, freu dich auf deinen 11. Gratis Döner !",
   "message": "Vergiss nicht danach zu fragen !",
   "cta": "",
   "tone": "gold",
   "showOnWebsite": true,
   "eventBanner": {
-    "enabled": false,
-    "label": "Veranstaltung · unser Partner",
+    "enabled": true,
+    "label": "Veranstaltung · unser Koorpertaionspartner",
     "title": "Mannheimer Weihnachtscircus",
     "details": "18.12.2026 – 06.01.2027 · Neuer Messplatz Mannheim",
     "link": "https://mannheimer-weihnachtscircus.de/",
