@@ -29,7 +29,7 @@ function getTodayClosingTime() {
 const shopNotice = {
   "enabled": true,
   "eyebrow": "Aktuelle Mitteilung",
-  "title": "Ab sofort Treue Bonuskarte für Kunden mit Anmeldung erhältlich, freu dich auf deinen 11. Gratis Döner !",
+  "title": "NEU! Treue Bonuskarte & Digitale Stempel für Kunden mit Anmeldung erhältlich, freu dich auf deinen 11. Gratis Döner !",
   "message": "Vergiss nicht danach zu fragen !",
   "cta": "",
   "tone": "gold",
