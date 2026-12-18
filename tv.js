@@ -76,9 +76,9 @@ const hackSidesAllergens="Hack: A · F · G · J; Rind: A · F · G · I.";
 const hackBoxAllergens="Hack: A · F · G · J; Rind: A · F · G · I.";
 const cardAllergens={
  1:[hackAllergensPending,'Spieß: A · F · G · I<br>Brot/Dürüm: A; Soßen je Auswahl',hackSidesAllergens,hackBoxAllergens],
- 2:['Döner: A · G · K · Dürüm: A · G<br>Pommes: A* · Ayran bei Auswahl: G',hackAllergensPending,'Nuggets: A · C · Pommes: A*<br>Ayran bei Auswahl: G · Dips je nach Auswahl'],
+ 2:['Döner: A · G · K · Dürüm: A · G<br>Pommes: A* · Ayran bei Auswahl: G',hackAllergensPending,'Nuggets: A · I · Pommes: A*<br>Hersteller verarbeitet auch C · F · G · J<br>Ayran bei Auswahl: G · Dips je nach Auswahl'],
  3:[hackAllergensPending,'Spieß: A · F · G · I<br>Brot/Dürüm: A; Soßen je Auswahl · Ayran bei Auswahl: G'],
- 4:['Ayran: G · Milch zum Kaffee: G','Nuggets: A · C · Pommes: A*<br>Mayonnaise: C · J','Käse: G · Knoblauch / Kräuter: C · G<br>Scharfe Soße: J · Mayonnaise: C · J']
+ 4:['Ayran: G · Milch zum Kaffee: G','Nuggets: A · I · Pommes: A*<br>Hersteller verarbeitet auch C · F · G · J<br>Mayonnaise: C · J','Käse: G · Knoblauch / Kräuter: C · G<br>Scharfe Soße: J · Mayonnaise: C · J']
 };
 
 const tvAvailable=p=>!!p&&p.active!==false&&!['pending','hidden'].includes(p.tvStatus);
