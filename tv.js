@@ -131,7 +131,7 @@ function showBoard(index){if(currentBoard===-1&&tvParams.has('notice'))currentNo
   (nativeSlots[productNoteIndex]||[]).forEach((ids,i)=>{const card=noteCards[i];if(!card||card.style.visibility==='hidden')return;const assigned=products.find(p=>tvAvailable(p)&&p.tvPresentation?.board===productNoteIndex+1&&p.tvPresentation.slot===i+1);if(productNoteIndex===4&&!assigned)return;const list=assigned?[assigned]:ids.map(item).filter(tvAvailable);const notes=list.map(p=>window.BROS_PRESENTATION.productNotes(p,true)).join('');if(notes)(card.querySelector('.inside')||card).insertAdjacentHTML('beforeend',notes);});
  }
  applyTvPresentationOrder(index===5?3:index);
- if(index>0&&index<=5){const hint=document.createElement('div');hint.className='allergen-selection-hint';hint.textContent='Soßen & Extras je nach Auswahl: separate Übersicht. A* = mögliche Glutenspuren bei Pommes.';document.querySelector('.footer-meta').before(hint)}
+ if(index>0&&index<=5){const hint=document.createElement('div');hint.className='allergen-selection-hint';hint.textContent='Soßen & Extras je nach Auswahl: separate Übersicht. A* = mögliche Glutenspuren bei der Zubereitung von Pommes.';document.querySelector('.footer-meta').before(hint)}
  document.querySelectorAll('[data-board]').forEach(b=>b.classList.toggle('active',Number(b.dataset.board)===index));history.replaceState(null,'','#'+(index+1));resize()}
 function resize(){document.querySelector('#board').style.transform=`scale(${document.querySelector('#stage').clientWidth/1920})`}
 document.querySelectorAll('[data-board]').forEach(button=>button.addEventListener('click',()=>showBoard(Number(button.dataset.board))));window.addEventListener('resize',resize);
