@@ -1,4 +1,3 @@
-// TV-Steuerung aus BRO’S-OS. Online über das bestehende Publish Center veröffentlichen.
 window.BROS_TV_NOTICES={
   "productOrder": {
     "drinks": [
@@ -23,15 +22,6 @@ window.BROS_TV_NOTICES={
       "title": "Tagessuppe",
       "message": "„Täglich frisch – nur solange der Vorrat reicht.“\nMercimek (LInsen)c- oder Yayla Çorbası (Joghurt) nach Tagesangebot. Mit Dönerbrot, Brot inklusive.",
       "image": "assets/products/neue-produkte/tagessuppe-linsen.jpg"
-    },
-    {
-      "id": "upcoming-3",
-      "type": "upcoming",
-      "enabled": true,
-      "kicker": "Freut euch – demnächst bei BRO’S",
-      "title": "Mini-Hähnchenschnitzel",
-      "message": "Mit Mini-Kartoffeln und Kräuterjoghurtsoße mit Dill.",
-      "image": "assets/products/mini-haehnchenschnitzel-vorschau.jpg"
     },
     {
       "id": "falafel",
@@ -81,6 +71,15 @@ window.BROS_TV_NOTICES={
       "title": "Tortilla Döner",
       "message": "Mexiko trifft Türkei!\nMit unserer geheimen Rezeptur.",
       "image": "assets/products/bros-catalog-9457c49b-1fd8-4df3-8b4e-682764771fdb.png"
+    },
+    {
+      "id": "hackfleisch-doener-launch",
+      "type": "announcement",
+      "enabled": true,
+      "kicker": "Neu bei BRO’S · Ab 18. Dezember",
+      "title": "Hackfleischdrehspieß",
+      "message": "Probieren Sie Ihren Döner jetzt im neuen knusprigen Brot. Aus 65 % Rindfleisch und 25 % Geflügelfleisch. Ganzer Döner 7,00 €.",
+      "image": "assets/products/hack-doener.webp"
     }
   ],
   "playlists": [
@@ -96,6 +95,11 @@ window.BROS_TV_NOTICES={
         {
           "type": "notice",
           "slideId": "tortilla-launch",
+          "seconds": 10
+        },
+        {
+          "type": "notice",
+          "slideId": "hackfleisch-doener-launch",
           "seconds": 10
         }
       ]
@@ -116,8 +120,8 @@ window.BROS_TV_NOTICES={
         },
         {
           "type": "notice",
-          "slideId": "upcoming-3",
-          "seconds": 4
+          "slideId": "hackfleisch-doener-launch",
+          "seconds": 10
         }
       ]
     }
