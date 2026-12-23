@@ -12,7 +12,7 @@
     </div>
     <div class="tortilla-launch-copy">
       <span class="tortilla-launch-badge">Neu bei uns</span>
-      <h2 id="hackLaunchTitle">Hackfleischdrehspieß</h2>
+      <h2 id="hackLaunchTitle">Hackfleisch<wbr>drehspieß</h2>
       <h3>Jetzt im neuen knusprigen Brot</h3>
       <p>Probieren Sie Ihren Döner jetzt in unserem länglichen Somon-Ekmek-Brot.</p>
       <p class="tortilla-launch-description">Hackfleischdrehspieß aus 65 % Rindfleisch und 25 % Geflügelfleisch. Enthält Weizen (Gluten), Soja, Milch und Senf. Mit Geschmacksverstärker.</p>
