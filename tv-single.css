@@ -36,3 +36,30 @@
 .export .export-controls,.export aside{display:none}.mast img{filter:brightness(1.35) saturate(1.3)}
 
 .panel-1 .prices .line,.panel-2 .prices .line{padding:5px 0}.panel-1 .prices{padding:16px 32px}.panel-1 .prices h2{margin-bottom:5px}
+
+.panel-1 .food-photos {
+  display:flex;
+  gap:10px;
+  flex:1;
+  min-height:0;
+  margin-top:12px;
+}
+.food-photos img {
+  flex:1;
+  min-width:0;
+  object-fit:cover;
+  object-position:50% 54%;
+  border-radius:14px;
+}
+.panel-1 .snacks {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 215px;
+  column-gap:20px;
+}
+.snacks .food-photos {
+  grid-column:2;
+  grid-row:1/6;
+  flex-direction:column;
+  margin:0;
+}
+.snacks .food-photos img {min-height:0;width:100%}
