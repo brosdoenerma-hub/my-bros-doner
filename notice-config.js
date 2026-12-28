@@ -47,7 +47,7 @@ const shopNotice = {
       "id": "hinweis-f2f8103a",
       "enabled": true,
       "eyebrow": "",
-      "title": "3 Gratis Basis Soßen Auswahl 👍🏽",
+      "title": "2 Basissoßen gratis",
       "message": "",
       "cta": "",
       "tone": "gold",

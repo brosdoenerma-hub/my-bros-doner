@@ -21,7 +21,7 @@ const hero = (id,title,wrap)=>{
 };
 const slides = [
  '<img src="assets/order-qr-tv.svg" alt="QR-Code zur Bestellung"><h2>mybros-doner.de</h2><p>Scannen und bestellen</p>',
- '<img class="brand-slide" src="assets/logo-premium-clean.png" alt="my BRO’S"><h2>Maybachstraße 18</h2><p>Mannheim</p>'
+ '<div class="shine"><img class="brand-slide" src="assets/logo-premium-clean.png" alt="my BRO’S"></div><h2>Maybachstraße 18</h2><p>Mannheim</p>'
 ];
 const notices = typeof shopNotice==='undefined'?[]:[shopNotice,...(shopNotice.additional||[])];
 for(const n of [...notices,...(window.BROS_TV_NOTICES?.slides||[])]){
@@ -29,10 +29,11 @@ for(const n of [...notices,...(window.BROS_TV_NOTICES?.slides||[])]){
  const photo=n.image&&n.image.startsWith('assets/')?'<img class="notice-photo" src="'+escapeText(n.image)+'" alt="">':'';
  slides.push(photo+'<h2>'+escapeText(n.title)+'</h2><p>'+escapeText(n.message||'')+'</p>');
 }
+slides.push('<div class="finale"><span>Qualität</span> ist kein Zufall</div>');
 const photoStrip=ids=>'<div class="food-photos">'+ids.map(item).filter(p=>p?.image).map(image).join('')+'</div>';
 const pair=(title,ids)=>'<article class="prices"><h2>'+title+'</h2>'+ids.map(item).filter(Boolean).map(p=>'<div class="line">'+escapeText(p.name.replace('Rinderdrehspieß','Steak'))+'<b>'+price(p)+'</b></div>').join('')+photoStrip(ids)+'</article>';
 const food=()=>pair('Bowls · Pommes & Salat',['bowl-chicken','bowl-steak'])+pair('Boxen · mit Pommes',['box-chicken','box-steak'])+pair('Dürüm',['dueruem-chicken','dueruem-steak'])+'<article class="prices snacks"><h2>Snacks</h2>'+['pommes','suesskartoffeln'].map(item).filter(Boolean).map(p=>'<div class="line">'+escapeText(p.name)+'<b>'+price(p)+'</b></div>').join('')+(item('nuggets')?'<div class="line">Nuggets · 6 / 9 / 12 Stück</div><div class="line nugget-prices">'+item('nuggets').sizes.map(s=>'<b>'+money(s[1])+'</b>').join('')+'</div>':'')+photoStrip(['nuggets','pommes','suesskartoffeln'])+'</article>';
-const drinks=()=>group('drink','Getränke',['softdrink','softdrink-1l','wasser','salgam','ayran','redbull','artikel-b303302c','fruchtsaft','kaffee'])+group('extra','Extras',['extra-meat','extra-cheese','extra-pepper','extra-jalapeno','extra-sauce','extra-ketchup','extra-mayo','extra-mustard']);
+const drinks=()=>group('drink','Getränke',['softdrink','softdrink-1l','wasser','ayran','redbull','artikel-b303302c','fruchtsaft','kaffee'])+group('extra','Extras',['extra-meat','extra-cheese','extra-pepper','extra-jalapeno','extra-sauce','extra-ketchup','extra-mayo','extra-mustard']);
 const panels=[
  ['Tortilla Döner & Bestellung',()=>card('tortilla-doener','Tortilla Döner','Mit Avocado-Soße')+'<article class="qr">'+slides[0]+'</article>'],
  ['Bowls, Boxen, Dürüm & Snacks',food],

@@ -63,3 +63,16 @@
   margin:0;
 }
 .snacks .food-photos img {min-height:0;width:100%}
+
+.board .panel-1 .prices h2 {color:#ffd76b;letter-spacing:1px;text-shadow:0 2px 8px #000}
+.shine {width:100%;position:relative;isolation:isolate}
+.cards .qr .shine img {width:100%;display:block;padding:0;filter:brightness(1.65) saturate(1.45) contrast(1.12)}
+.shine::after {
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 42%,#fff8c5 50%,transparent 58%) 100% 0/250% 100%;
+ mask:url('assets/logo-premium-clean.png') center/contain no-repeat;
+ animation:glint 4s infinite ease-in-out;
+}
+@keyframes glint {0%,15%{background-position:100% 0}65%,100%{background-position:0 0}}
+.finale {font:700 86px/1.12 Oswald,sans-serif;color:#fff9e9;text-transform:uppercase;text-shadow:0 4px 20px #000}
+.finale span {display:block;color:#ffda76;font-size:128px;margin-bottom:20px;text-shadow:0 0 32px #d5983c55}

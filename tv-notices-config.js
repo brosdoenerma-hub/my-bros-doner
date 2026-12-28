@@ -4,7 +4,6 @@ window.BROS_TV_NOTICES={
       "redbull",
       "softdrink",
       "artikel-b303302c",
-      "salgam",
       "kaffee",
       "wasser",
       "fruchtsaft",
