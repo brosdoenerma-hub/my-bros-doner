@@ -19,17 +19,35 @@ const hero = (id,title,wrap)=>{
  const alternative=d?'<p>Auch als Dürüm <b>+'+money(difference)+'</b></p>':'';
  return '<article class="feature">'+image(p)+'<div class="star"><strong>'+price(p)+'</strong></div><div class="copy"><h2>'+title+'</h2>'+alternative+'</div></article>';
 };
+const slides = [
+ '<img src="assets/order-qr-tv.svg" alt="QR-Code zur Bestellung"><h2>mybros-doner.de</h2><p>Scannen und bestellen</p>',
+ '<img class="brand-slide" src="assets/logo-premium-clean.png" alt="my BRO’S"><h2>Maybachstraße 18</h2><p>Mannheim</p>'
+];
+const notices = typeof shopNotice==='undefined'?[]:[shopNotice,...(shopNotice.additional||[])];
+for(const n of [...notices,...(window.BROS_TV_NOTICES?.slides||[])]){
+ if(!n.enabled||!n.title||n.id==='tortilla-launch'||n.id==='lahmacun'||n.type==='logo')continue;
+ const photo=n.image&&n.image.startsWith('assets/')?'<img class="notice-photo" src="'+escapeText(n.image)+'" alt="">':'';
+ slides.push(photo+'<h2>'+escapeText(n.title)+'</h2><p>'+escapeText(n.message||'')+'</p>');
+}
+const pair=(title,ids)=>'<article class="prices"><h2>'+title+'</h2>'+ids.map(item).filter(Boolean).map(p=>'<div class="line">'+escapeText(p.name.replace('Rinderdrehspieß','Steak'))+'<b>'+price(p)+'</b></div>').join('')+'</article>';
+const food=()=>pair('Bowls · Pommes & Salat',['bowl-chicken','bowl-steak'])+pair('Boxen · mit Pommes',['box-chicken','box-steak'])+pair('Dürüm',['dueruem-chicken','dueruem-steak'])+'<article class="prices"><h2>Snacks</h2>'+['pommes','suesskartoffeln'].map(item).filter(Boolean).map(p=>'<div class="line">'+escapeText(p.name)+'<b>'+price(p)+'</b></div>').join('')+(item('nuggets')?'<div class="line">Nuggets · 6 / 9 / 12 Stück</div><div class="line nugget-prices">'+item('nuggets').sizes.map(s=>'<b>'+money(s[1])+'</b>').join('')+'</div>':'')+'</article>';
+const drinks=()=>group('drink','Getränke',['softdrink','softdrink-1l','wasser','salgam','ayran','redbull','artikel-b303302c','fruchtsaft','kaffee'])+group('extra','Extras',['extra-meat','extra-cheese','extra-pepper','extra-jalapeno','extra-sauce','extra-ketchup','extra-mayo','extra-mustard']);
 const panels=[
- ['Tortilla Döner & Bestellung',()=>card('tortilla-doener','Tortilla Döner','Mit Avocado-Soße')+'<article class="qr"><img src="assets/order-qr-tv.svg" alt="QR-Code zur Bestellung"><h2>mybros-doner.de</h2><p>Scannen und bestellen</p></article>'],
- ['Bowls & Boxen',()=>card('bowl-chicken','Hackfleisch-Bowl','Pommes & Salat')+card('bowl-steak','Steak-Bowl','Pommes & Salat')+card('box-chicken','Hackfleisch-Box','Mit Pommes')+card('box-steak','Steak-Box','Mit Pommes')],
- ['Dürüm & Snacks',()=>card('dueruem-chicken','Hackfleisch-Dürüm')+card('dueruem-steak','Steak-Dürüm')+card('nuggets','Nuggets')+card('pommes','Pommes')+card('suesskartoffeln','Süßkartoffeln')],
- ['Getränke',()=>group('drink','Erfrischungen',['softdrink','softdrink-1l','wasser','salgam','ayran'])+group('drink','Weitere Getränke',['redbull','artikel-b303302c','fruchtsaft','kaffee'])],
- ['Extras',()=>group('extra','Zum Döner',['extra-meat','extra-cheese','extra-pepper','extra-jalapeno'])+group('extra','Soßen & Dips',['extra-sauce','extra-ketchup','extra-mayo','extra-mustard'])],
+ ['Tortilla Döner & Bestellung',()=>card('tortilla-doener','Tortilla Döner','Mit Avocado-Soße')+'<article class="qr">'+slides[0]+'</article>'],
+ ['Bowls, Boxen, Dürüm & Snacks',food],
+ ['Getränke & Extras',drinks],
  ['Döner im knusprigen Brot',()=>hero('chicken','Hackfleisch Döner','dueruem-chicken')+hero('steak','Steak Döner','dueruem-steak')]
 ];
+const mapped=[0,1,1,2,2,3];
+let timer;
 function showBoard(index){
- const [title,render]=panels[index];
- board.innerHTML='<div class="mast"><h1>'+title+'</h1><img src="assets/logo-premium-clean.png" alt="my BRO’S"></div><div class="cards panel-'+index+'">'+render()+'</div><div class="base"><span>Maybachstraße 18 · Mannheim</span><span>Alle Preise inkl. MwSt. · Abbildungen ähnlich</span><span>Allergene auf Anfrage</span></div>';
+ clearInterval(timer);
+ const [title,render]=panels[mapped[index]];
+ board.innerHTML='<div class="mast"><h1>'+title+'</h1><img src="assets/logo-premium-clean.png" alt="my BRO’S"></div><div class="cards panel-'+mapped[index]+'">'+render()+'</div><div class="base"><span>Maybachstraße 18 · Mannheim</span><span>Alle Preise inkl. MwSt. · Abbildungen ähnlich</span><span>Allergene auf Anfrage</span></div>';
+ if(index===0){
+  let current=0;
+  timer=setInterval(()=>{document.querySelector('.qr').innerHTML=slides[++current%slides.length];},10000);
+ }
  document.querySelectorAll('[data-board]').forEach(b=>b.classList.toggle('active',Number(b.dataset.board)===index));
  history.replaceState(null,'','#'+(index+1));
 }
@@ -37,9 +55,8 @@ function resize(){board.style.transform='scale('+document.querySelector('#stage'
 window.addEventListener('resize',resize);
 document.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>showBoard(Number(b.dataset.board)));
 const initial=Math.min(5,Math.max(0,(Number(location.hash.slice(1))||1)-1));
-const sequence=params.get('loop')==='order'?[0,2]:params.get('loop')==='sunday'?[3]:params.get('tv')==='2'?[1]:null;
-if(sequence||params.has('export')||params.has('playlist'))document.body.classList.add('export');
-let position=0;
-showBoard(sequence?sequence[0]:initial);
+const player=params.get('playlist');
+const target=params.get('loop')==='order'||player==='tv-order'?0:params.get('loop')==='sunday'||player==='tv-deals'?3:params.get('tv')==='2'?1:initial;
+if(params.has('export')||params.has('loop')||params.has('tv')||player)document.body.classList.add('export');
+showBoard(target);
 resize();
-if(sequence?.length>1)setInterval(()=>showBoard(sequence[++position%sequence.length]),10000);

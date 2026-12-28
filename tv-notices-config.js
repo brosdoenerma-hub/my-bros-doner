@@ -44,7 +44,7 @@ window.BROS_TV_NOTICES={
     {
       "id": "lahmacun",
       "type": "upcoming",
-      "enabled": true,
+      "enabled": false,
       "kicker": "Freut euch – demnächst bei BRO’S",
       "title": "Lahmacun",
       "message": "Demnächst im Sortiment.",
@@ -85,43 +85,23 @@ window.BROS_TV_NOTICES={
   "playlists": [
     {
       "id": "tv-order",
-      "name": "Bestellen & Menüs",
+      "name": "Tortilla & Mitteilungen",
       "entries": [
         {
           "type": "board",
-          "board": 3,
-          "seconds": 5
-        },
-        {
-          "type": "notice",
-          "slideId": "tortilla-launch",
-          "seconds": 10
-        },
-        {
-          "type": "notice",
-          "slideId": "hackfleisch-doener-launch",
-          "seconds": 10
+          "board": 1,
+          "seconds": 30
         }
       ]
     },
     {
       "id": "tv-deals",
-      "name": "Sparangebote & Mitteilungen",
+      "name": "Getränke & Extras",
       "entries": [
         {
           "type": "board",
           "board": 4,
-          "seconds": 24
-        },
-        {
-          "type": "notice",
-          "slideId": "lahmacun",
-          "seconds": 4
-        },
-        {
-          "type": "notice",
-          "slideId": "hackfleisch-doener-launch",
-          "seconds": 10
+          "seconds": 30
         }
       ]
     }
