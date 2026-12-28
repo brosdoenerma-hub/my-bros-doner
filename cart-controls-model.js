@@ -13,7 +13,7 @@
   if(action==='delete'){const remove=new Set(indices);return {items:items.filter((_,i)=>!remove.has(i)),changed:true};}
   return {items,changed:false};
  }
- function delivery(items,mode,minimum=22){
+ function delivery(items,mode,minimum=30){
   const cents=items.reduce((sum,item)=>sum+Math.round(item.price*100),0);
   const missing=Math.max(0,Math.round(minimum*100)-cents);
   return {blocked:mode==='Lieferung'&&missing>0,missingCents:missing,subtotalCents:cents};

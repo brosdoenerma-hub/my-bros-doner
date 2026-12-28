@@ -19,7 +19,7 @@
   }
   more.addEventListener('click',shop);
   function deliveryStatus(){
-   const state=model.delivery(cart,mode,22);const missing=Math.max(0,2200-Math.round(orderAmounts().payableSubtotal*100));state.blocked=mode==='Lieferung'&&cart.length>0&&missing>0;state.missingCents=missing;hint.hidden=!state.blocked;
+   const state=model.delivery(cart,mode,30);const missing=Math.max(0,3000-Math.round(orderAmounts().payableSubtotal*100));state.blocked=mode==='Lieferung'&&cart.length>0&&missing>0;state.missingCents=missing;hint.hidden=!state.blocked;
    send.classList.toggle('cart-delivery-blocked',state.blocked);
    send.setAttribute('aria-disabled',String(state.blocked));
    // Native disabling also prevents keyboard activation. Existing WhatsApp validation remains.
@@ -27,7 +27,7 @@
    if(state.blocked){
     const label='Noch '+money(state.missingCents)+' bis zur Lieferung';
     if(send.textContent!==label)send.textContent=label;
-    message.textContent='Für die Lieferung fehlen noch '+money(state.missingCents)+' Warenwert. Mindestbestellwert: 22,00 € ohne Liefergebühr. Bitte weitere Artikel hinzufügen oder Abholung wählen.';
+    message.textContent='Für die Lieferung fehlen noch '+money(state.missingCents)+' Warenwert. Mindestbestellwert: 30,00 € ohne Liefergebühr. Bitte weitere Artikel hinzufügen oder Abholung wählen.';
     send.title=message.textContent;
    }else{
     if(send.dataset.cartShortfall==='true')send.replaceChildren(...normalNodes.map(node=>node.cloneNode(true)));

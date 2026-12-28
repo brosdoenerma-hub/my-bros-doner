@@ -9,7 +9,7 @@
  function validate(report=false){
   for(const input of fields){input.required=mode==='Lieferung';input.setCustomValidity('');if(input.required&&!input.value.trim())input.setCustomValidity('Bitte ausfüllen.');}
   const phone=document.getElementById('customerPhone');if(phone.value.trim()&&(!/^[+0-9 ()/.\-]+$/.test(phone.value)||phone.value.replace(/\D/g,'').length<7||phone.value.replace(/\D/g,'').length>18))phone.setCustomValidity('Bitte eine gültige Telefonnummer eingeben.');
-  const valid=fields.filter(input=>!input.closest('[hidden]')).every(input=>input.checkValidity());if(!valid&&report)fields.find(input=>!input.closest('[hidden]')&&!input.checkValidity())?.reportValidity();return valid&&cart.length>0&&(mode!=='Lieferung'||orderAmounts().payableSubtotal>=22);
+  const valid=fields.filter(input=>!input.closest('[hidden]')).every(input=>input.checkValidity());if(!valid&&report)fields.find(input=>!input.closest('[hidden]')&&!input.checkValidity())?.reportValidity();return valid&&cart.length>0&&(mode!=='Lieferung'||orderAmounts().payableSubtotal>=30);
  }
  window.brosValidateCheckout=()=>validate(true);
  const review=node('dialog','order-review');review.setAttribute('aria-labelledby','orderReviewTitle');document.body.append(review);
