@@ -35,7 +35,7 @@ const shopNotice = {
   "tone": "gold",
   "showOnWebsite": true,
   "eventBanner": {
-    "enabled": true,
+    "enabled": false,
     "label": "Veranstaltung · unser Koorpertaionspartner",
     "title": "Mannheimer Weihnachtscircus",
     "details": "18.12.2026 – 06.01.2027 · Neuer Messplatz Mannheim",
