@@ -8,7 +8,7 @@
  dialog.innerHTML='<header class="price-list-header"><div><p class="eyebrow">BRO’S · Schnellübersicht</p><h2 id="priceListTitle">Unsere Preisliste</h2><p>Alle Produkte und Varianten auf einen Blick.</p></div><button type="button" class="price-list-close" aria-label="Preisliste schließen">×</button></header><nav class="price-list-nav" aria-label="Preisliste Kategorien"></nav><div class="price-list-content"></div><footer class="price-list-footer"><p>Alle Preise in Euro, inklusive Mehrwertsteuer. Extras und Aufpreise nach Auswahl. Getränke mit Pfand sind entsprechend gekennzeichnet.</p><a href="allergene.html">Allergene ansehen</a><button type="button" class="price-list-back">Zur Bestellung →</button></footer>';
  document.body.append(dialog);
  const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
- const categories=[['offer','Sparangebote'],['menu','Menüs'],['doener','Döner'],['dueruem','Dürüm'],['bowl','Bowls'],['box','Boxen'],['snack','Snacks'],['daily','Tagesgerichte'],['extra','Extras'],['drink','Getränke']];
+ const categories=[['doener','Döner'],['dueruem','Dürüm'],['bowl','Bowls'],['box','Boxen'],['snack','Snacks'],['daily','Tagesgerichte'],['extra','Extras'],['drink','Getränke']];
  function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
  function render(){
   const content=dialog.querySelector('.price-list-content'),links=dialog.querySelector('.price-list-nav');content.replaceChildren();links.replaceChildren();
@@ -28,7 +28,7 @@
    }
    content.append(section);
   }
-  if(typeof saucePricing!=='undefined'&&saucePricing.enabled&&saucePricing.additionalPrice>0)content.append(node('p','price-list-sauce','Bei Döner, Dürüm, Bowl, Box und Döner-Menüs: erste Soße gratis, jede weitere +'+money(saucePricing.additionalPrice)+'. Separate Extras und Dips laut Preisliste.'));
+  if(typeof saucePricing!=='undefined'&&saucePricing.enabled&&saucePricing.additionalPrice>0)content.append(node('p','price-list-sauce','Bei Döner, Dürüm, Bowl, Box: erste Soße gratis, jede weitere +'+money(saucePricing.additionalPrice)+'. Separate Extras und Dips laut Preisliste.'));
  }
  let scrollY=0;
  trigger.addEventListener('click',()=>{render();scrollY=window.scrollY;dialog.showModal();document.body.classList.add('price-list-open');dialog.scrollTop=0;dialog.querySelector('.price-list-close').focus();});

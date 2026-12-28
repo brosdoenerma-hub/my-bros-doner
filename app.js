@@ -15,16 +15,16 @@ const grid=document.querySelector('#productGrid');
 
 function catalogData(){const data=window.brosCatalogData||(typeof brosCatalogData!=='undefined'?brosCatalogData:{});return {...data,options:Object.fromEntries(Object.entries(data.options||{}).map(([key,value])=>[key,Array.isArray(value)?value.filter(item=>item.active!==false):value]))};}
 function productImageSource(p){const image=p.configImage||p.image||'';return /^(https?:|\/)/.test(image)?image:'assets/products/'+image;}
-const categoryGroups=[['offer','Sparangebote'],['menu','Menüs'],['doener','Döner'],['tortilla','Tortilla'],['dueruem','Dürüm'],['bowl-box','Bowls & Boxen'],['snack','Snacks'],['drink','Getränke'],['extra','Extras']];
+const categoryGroups=[['doener','Döner'],['tortilla','Tortilla'],['dueruem','Dürüm'],['bowl-box','Bowls & Boxen'],['snack','Snacks'],['drink','Getränke'],['extra','Extras']];
 const inCategory=(p,id)=>id==='bowl-box'?['bowl','box'].includes(p.category):p.category===id;
 const htmlText=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function syncMenuCategories(filter='offer'){
+function syncMenuCategories(filter='doener'){
  const nav=document.querySelector('.categories');if(!nav)return;
  const groups=[...categoryGroups];for(const p of products.filter(p=>p.active!==false))if(!groups.some(([id])=>inCategory(p,id)))groups.push([p.category,(catalogData().categories||[]).find(c=>c.id===p.category)?.name||'Weitere Produkte']);
  nav.replaceChildren();for(const [id,label] of groups){const list=products.filter(p=>p.active!==false&&inCategory(p,id));if(!list.length)continue;const b=document.createElement('button');b.type='button';b.dataset.filter=id;b.className=filter===id?'active':'';b.setAttribute('aria-pressed',String(filter===id));const photo=list.find(p=>p.image&&!p.icon)||list.find(p=>p.image);if(photo){const img=document.createElement('img');img.src=/^(https?:|\/)/.test(photo.image)?photo.image:'assets/products/'+photo.image;img.alt='';img.loading='lazy';b.append(img);}const span=document.createElement('span');span.textContent=label;b.append(span);nav.append(b);}
 }
-function renderProducts(filter='offer'){
- if(filter==='all')filter='offer';syncMenuCategories(filter);
+function renderProducts(filter='doener'){
+ if(filter==='all')filter='doener';syncMenuCategories(filter);
  const visible=products.filter(p=>p.active!==false&&inCategory(p,filter));
  document.querySelector('#categoryTitle').textContent=categoryGroups.find(([id])=>id===filter)?.[1]||(catalogData().categories||[]).find(c=>c.id===filter)?.name||'Weitere Produkte';
  document.querySelector('#categoryCount').textContent=visible.length+' Artikel';
