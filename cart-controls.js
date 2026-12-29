@@ -18,16 +18,26 @@
    if(target){target.style.scrollMarginTop=((document.querySelector('.topbar')?.offsetHeight||80)+12)+'px';target.scrollIntoView({behavior:'smooth',block:'start'});}
   }
   more.addEventListener('click',shop);
+  const accept=document.createElement('button');
+  accept.type='button';
+  accept.className='cart-add-more';
+  hint.append(accept);
+  accept.onclick=()=>{accepted=orderAmounts().key;updateCart();};
   function deliveryStatus(){
-   const state=model.delivery(cart,mode,30);const missing=Math.max(0,3000-Math.round(orderAmounts().payableSubtotal*100));state.blocked=mode==='Lieferung'&&cart.length>0&&missing>0;state.missingCents=missing;hint.hidden=!state.blocked;
+   const a=orderAmounts();
+   const state={blocked:!a.eligible,missingCents:a.missing};
+   hint.hidden=!state.blocked||!a.zone;
+   accept.hidden=!a.missing||a.missing>500;
+   accept.textContent=money(a.missing)+' Aufschlag akzeptieren · Gesamt '+euro(a.total+a.missing/100);
+   more.textContent='Für '+money(a.missing)+' ergänzen';
    send.classList.toggle('cart-delivery-blocked',state.blocked);
    send.setAttribute('aria-disabled',String(state.blocked));
    // Native disabling also prevents keyboard activation. Existing WhatsApp validation remains.
    send.disabled=state.blocked||cart.length===0;
    if(state.blocked){
-    const label='Noch '+money(state.missingCents)+' bis zur Lieferung';
+    const label=a.zone?'Noch '+money(a.missing)+' bis zur Lieferung':'Lieferadresse prüfen';
     if(send.textContent!==label)send.textContent=label;
-    message.textContent='Für die Lieferung fehlen noch '+money(state.missingCents)+' Warenwert. Mindestbestellwert: 30,00 € ohne Liefergebühr. Bitte weitere Artikel hinzufügen oder Abholung wählen.';
+    message.textContent=a.zone?'Mindestbestellwert '+euro(a.minimum)+' · Es fehlen '+money(a.missing)+'. '+(a.missing>500?'Bitte ergänzen oder Abholung wählen.':'') : a.info;
     send.title=message.textContent;
    }else{
     if(send.dataset.cartShortfall==='true')send.replaceChildren(...normalNodes.map(node=>node.cloneNode(true)));

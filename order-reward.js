@@ -19,16 +19,16 @@ function eligible(item){
 function lines(){return cart.map((item,index)=>({item,index})).filter(x=>eligible(x.item));}
 function render(){
  const all=lines(),items=all.filter(x=>window.brosRewardPriceModel.base(x.item,products)>0),n=all.length;section.hidden=!session||!n||!items.length;if(section.hidden){chosen=false;check.checked=false;return;}
- const balance=Number(session.bonus)||0,possible=balance+n-1>=10;check.disabled=!possible;
+ const balance=Number(session.bonus)||0,possible=balance>=10;check.disabled=!possible;
  if(!possible){chosen=false;check.checked=false;}
- info.textContent=possible?'Du hast '+balance+' Stempel. Du kannst mit dieser Bestellung einen Gratis-Döner anfragen oder deine Stempel für später behalten.':'Du hast '+balance+' Stempel. Mit allen '+n+' bezahlten Dönern kommst du auf '+(balance+n)+'. Für einen Gratis-Döner müssen nach Abzug des Gratisartikels mindestens zehn Stempel vorhanden sein.';
+ info.textContent='Du hast '+balance+' Stempel. Für digitale Stempelkarten und Bonuskarten gilt: Deinen Gratis-Döner kannst du ab dem nächsten Werktag nach dem Erreichen von zehn Stempeln einlösen. Die Verfügbarkeit prüfen wir bei der Bestätigung.';
  const old=select.value;select.replaceChildren();for(const {item,index}of items){const option=document.createElement('option');option.value=String(index);option.textContent=item.name+(item.recipient?' – für '+item.recipient:'')+(item.size?' · '+item.size:'');select.append(option);}if(items.some(x=>String(x.index)===old))select.value=old;
  select.hidden=!chosen;select.style.display=chosen?'block':'none';selectLabel.hidden=!chosen;selectLabel.style.display=chosen?'block':'none';status.textContent=chosen?(n-1)+' bezahlte Döner + 1 Gratis-Döner angefragt · Stempel danach voraussichtlich '+(balance+n-11)+'. Der Grundpreis des gewählten Döners wird unten abgezogen. Extras sowie Menübeilagen/Getränke bleiben kostenpflichtig. Extras werden separat ausgewiesen; die Bestellung bleibt bis zu unserer Bestätigung unverbindlich.':'Keine Prämie ausgewählt. Alle bezahlten Döner sammeln Stempel.';
 }
 function refreshPrice(){updateCart();if(!document.getElementById('cartOverlay')?.hidden)openCart();}
 check.addEventListener('change',()=>{chosen=check.checked;render();refreshPrice();});
 select.addEventListener('change',refreshPrice);
-window.brosRewardDiscount=()=>window.brosRewardPriceModel.quote(cart,products,Number(select.value),chosen&&!!session&&(Number(session.bonus)||0)+lines().length-1>=10);
+window.brosRewardDiscount=()=>window.brosRewardPriceModel.quote(cart,products,Number(select.value),chosen&&!!session&&(Number(session.bonus)||0)>=10);
 window.brosRewardForIndices=indices=>{const q=window.brosRewardDiscount();return indices.includes(q.index)?q:{discountCents:0,extrasCents:0};};
 const originalUpdate=updateCart;updateCart=function(){const r=originalUpdate.apply(this,arguments);render();updateOrderSummary();return r;};
 window.brosRewardOrderText=()=>{

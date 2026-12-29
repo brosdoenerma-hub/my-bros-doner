@@ -30,7 +30,7 @@ const shopNotice = {
   "enabled": true,
   "eyebrow": "Aktuelle Mitteilung",
   "title": "NEU! Treue Bonuskarte & Digitale Stempel für Kunden mit Anmeldung erhältlich, freu dich auf deinen 11. Gratis Döner !",
-  "message": "Vergiss nicht danach zu fragen !",
+  "message": "Für digitale Stempelkarten und Bonuskarten gilt: Deinen Gratis-Döner kannst du ab dem nächsten Werktag nach dem Erreichen von zehn Stempeln einlösen.",
   "cta": "",
   "tone": "gold",
   "showOnWebsite": true,
