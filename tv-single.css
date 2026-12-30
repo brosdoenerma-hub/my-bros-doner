@@ -29,8 +29,14 @@
 .feature .copy{text-align:center;padding:24px}
 .board .feature h2{font-size:68px}
 .feature p{font-size:38px}
-.star{position:absolute;right:18px;top:16px;width:272px;height:272px;display:grid;place-items:center;background:radial-gradient(#e42b22,#a30409 72%,#730008);filter:drop-shadow(0 6px 6px #0009)}
-.star strong{font:700 56px Oswald,sans-serif;letter-spacing:-1px;color:#ffd263;background:linear-gradient(180deg,#fff3bb 15%,#f7b41b 44%,#fffad5 51%,#e69b12 72%,#ffe48a);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 1px #591b02)}
+.star{position:absolute;right:18px;top:16px;width:272px;height:272px;display:grid;place-items:center;background:radial-gradient(circle,#ffe69a 0%,#ffda70 58%,#e0a634 82%,#ffdf84 100%);filter:drop-shadow(0 6px 6px #0009)}
+.star strong {
+  font:700 72px/1 Oswald,sans-serif;
+  letter-spacing:-1px;
+  white-space:nowrap;
+  color:#090805;
+  text-shadow:0 2px 0 #fff3c2,0 -1px 0 #79500e;
+}
 .base{color:#c3b9a8;font-size:24px;border-top:1px solid #675638}
 .star{clip-path:polygon(100.00% 50.00%,90.21% 58.00%,96.19% 69.13%,84.09% 72.78%,85.36% 85.36%,72.78% 84.09%,69.13% 96.19%,58.00% 90.21%,50.00% 100.00%,42.00% 90.21%,30.87% 96.19%,27.22% 84.09%,14.64% 85.36%,15.91% 72.78%,3.81% 69.13%,9.79% 58.00%,0.00% 50.00%,9.79% 42.00%,3.81% 30.87%,15.91% 27.22%,14.64% 14.64%,27.22% 15.91%,30.87% 3.81%,42.00% 9.79%,50.00% 0.00%,58.00% 9.79%,69.13% 3.81%,72.78% 15.91%,85.36% 14.64%,84.09% 27.22%,96.19% 30.87%,90.21% 42.00%)}
 .export .export-controls,.export aside{display:none}.mast img{filter:brightness(1.35) saturate(1.3)}
