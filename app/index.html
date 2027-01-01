@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="my BRO’S DÖNER – Döner konfigurieren, bestellen und zum Kundenkonto.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="my BRO’S">
+  <title>my BRO’S DÖNER</title>
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="wordmark" href="./" aria-label="my BRO’S DÖNER – Startseite"><img src="assets/icon-512.png" alt="my BRO’S DÖNER" width="512" height="512"></a>
+      <button class="install" id="install" type="button" aria-label="App installieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>App installieren</span></button>
+    </header>
+    <main>
+      <div id="offline" class="offline" role="status" hidden>Du bist offline. Für Bestellungen und das Kundenkonto benötigst du Internet.</div>
+      <section class="hero" aria-label="Döner bestellen">
+        <div class="hero-image"><img src="assets/doener.webp" alt="Drehspieß-Sandwich mit Salat und Sauce, Abbildung ähnlich" width="1440" height="811"></div>
+        <div class="hero-content">
+          <h1>Dein Döner.<br><em>Deine Regeln.</em></h1>
+          <a class="primary" data-online href="https://mybros-doner.de/#speisekarte">Jetzt Döner konfigurieren <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+      </section>
+      <nav class="tiles" aria-label="Kundenfunktionen">
+        <a class="tile" data-online href="https://mybros-doner.de/#speisekarte"><svg viewBox="0 0 24 24"><path d="M3 3v7a3 3 0 0 0 6 0V3M6 3v18M15 3c-3 3-3 8 0 10h3M18 3v18"/></svg><span>Speisekarte</span></a>
+        <a class="tile" data-online href="https://kunden.mybros-doner.de/" aria-label="Bestellungen – Kundenportal öffnen"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8M8 16h4"/></svg><span>Bestellungen</span></a>
+        <a class="tile" data-online href="https://kunden.mybros-doner.de/" aria-label="BRO’S Vorteile – Kundenportal öffnen"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.9 6.5 1-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.5-1z"/></svg><span>BRO’S Vorteile</span></a>
+        <a class="tile" data-online href="https://kunden.mybros-doner.de/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span>Mein Konto</span></a>
+      </nav>
+      <p class="customer-note">Bestellungen und Vorteile öffnest du in deinem bestehenden Kundenportal.</p>
+    </main>
+    <nav class="bottom" aria-label="App-Navigation">
+      <a class="active" href="./" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-7v-7h-4v7H3z"/></svg><span>Home</span></a>
+      <a data-online href="https://mybros-doner.de/#speisekarte"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>Menü</span></a>
+      <button id="cart" type="button"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span>Warenkorb</span></button>
+      <a data-online href="https://kunden.mybros-doner.de/"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg><span>Profil</span></a>
+    </nav>
+  </div>
+  <dialog id="help" aria-labelledby="help-title"><div class="dialog-body"><div class="dialog-head"><h2 id="help-title"></h2><form method="dialog"><button class="close" aria-label="Schließen">×</button></form></div><div id="help-text"></div></div></dialog>
+</body>
+</html>
